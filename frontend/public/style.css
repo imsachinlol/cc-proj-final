@@ -1,0 +1,190 @@
+:root {
+  --surface: #081425;
+  --surface-container-low: #111c2d;
+  --surface-container-lowest: #040e1f;
+  --surface-container-high: #1f2a3c;
+  --surface-variant: #2a3548;
+  
+  --primary: #00daf3;
+  --primary-container: #009fb2;
+  --secondary: #4edea3;
+  --tertiary: #ffb95f;
+  --outline-variant: #414754;
+
+  --text-primary: #d8e3fb;
+  --text-secondary: #c1c6d7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.5rem;}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* Asymmetric Layout */
+.inspector-panel {
+  width: 320px;
+  background-color: var(--surface);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  z-index: 10;
+  box-shadow: 0 20px 40px rgba(0, 218, 243, 0.04);
+}
+
+.primary-gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Surfaces */
+.surface-container-high {
+  background-color: var(--surface-container-high);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.surface-container-lowest {
+  background-color: var(--surface-container-lowest);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* Glow Borders */
+.surface-container-high, .surface-container-lowest {
+  border: 1px solid rgba(65, 71, 84, 0.15); /* Ghost Border Fallback */
+}
+
+/* Pulse animation */
+@keyframes pulseHeartbeat {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--secondary);
+  border-radius: 50%;
+  animation: pulseHeartbeat 2s infinite ease-out;
+}
+.pulse-dot.disconnected {
+  background-color: var(--tertiary);
+  animation: none;
+  box-shadow: 0 0 8px var(--tertiary);
+}
+
+.system-logs .log-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.system-logs .log-line {
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  color: var(--primary);
+}
+
+.system-logs strong {
+  color: var(--text-primary);
+  font-weight: normal;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tool-group input[type="color"] {
+  background-color: var(--surface-container-lowest);
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  border-radius: 4px;
+  height: 30px;
+  width: 50px;
+  cursor: pointer;
+  padding: 0;
+}
+.tool-group input[type="range"] {
+  accent-color: var(--primary);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  color: var(--surface-container-lowest);
+  border: none;
+  border-radius: 0.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 300ms ease-out;
+}
+.btn-primary:hover {
+  filter: brightness(1.2);
+}
+
+.btn-toggle {
+  padding: 0.25rem 0.75rem;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0.25rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.btn-toggle.active {
+  background-color: var(--primary);
+  color: var(--surface-container-lowest);
+}
+
+.canvas-expanse {
+  flex: 1;
+  margin: 1rem 1rem 1rem 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px; 
+}
+
+#drawing-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
